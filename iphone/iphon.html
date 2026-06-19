@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone Versiyalari</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .container {
+      background: #1f1f1f;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #000;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    select, button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #2c2c2c;
+      color: white;
+      font-size: 16px;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+    img {
+      width: 300px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    .info {
+      margin-top: 20px;
+      text-align: left;
+      background: #2b2b2b;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .info p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>iPhone modelini tanlang</h1>
+    <select id="iphoneSelect">
+      <option value="">Tanlang</option>
+      <option value="iphone14">iPhone 14 Pro Max</option>
+      <option value="iphone13">iPhone 13</option>
+      <option value="iphone12">iPhone 12</option>
+      <option value="iphone11">iPhone 11</option>
+      <option value="iphoneX">iPhone X</option>
+    </select>
+
+    <button id="showIphone17">iPhone 17 Pro Max haqida</button>
+
+    <div id="displayArea">
+      <!-- Dynamic image and info here -->
+    </div>
+  </div>
+
+  <script>
+    const iphones = {
+      iphone14: {
+        name: "iPhone 14 Pro Max",
+        image: "https://images.uzum.uz/cjavg7rk9fq5pecv0vlg/original.jpg",
+        fps: "120Hz ProMotion",
+        gameMode: "Dynamic Island supported, A16 Bionic",
+        gyroscope: "Yes",
+        extra: "Always-On Display, Face ID"
+      },
+      iphone13: {
+        name: "iPhone 13",
+        image: "https://apple-avenue.ru/upload/dev2fun.imagecompress/webp/iblock/a96/s5jks7cvubpelfwu6lbcibfhxqw3hxgu.webp",
+        fps: "60Hz",
+        gameMode: "A15 Bionic, good for most games",
+        gyroscope: "Yes",
+        extra: "Face ID, Dual Camera"
+      },
+      iphone12: {
+        name: "iPhone 12",
+        image: "https://www.apple.com/newsroom/images/product/iphone/geo/apple_iphone-12_2-up_geo_10132020_inline.jpg.large.jpg",
+        fps: "60Hz",
+        gameMode: "A14 Bionic, decent gaming",
+        gyroscope: "Yes",
+        extra: "MagSafe, Face ID"
+      },
+      iphone11: {
+        name: "iPhone 11",
+        image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-11-1.jpg",
+        fps: "60Hz",
+        gameMode: "A13 Bionic, ok performance",
+        gyroscope: "Yes",
+        extra: "Good battery, Dual Camera"
+      },
+      iphoneX: {
+        name: "iPhone X",
+        image: "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-x-new-1.jpg",
+        fps: "60Hz",
+        gameMode: "A11 Bionic, entry-level gaming",
+        gyroscope: "Yes",
+        extra: "Face ID, OLED screen"
+      },
+      iphone17: {
+        name: "iPhone 17 Pro Max",
+        image: "https://images.macrumors.com/t/Da3UrDQ0UTF_jKZabfryx0XK8RE=/800x0/smart/article-new/2025/02/iPhone-17-Roundup-Feature-1.jpg?lossy", // Placeholder image
+        fps: "144Hz (rumored)",
+        gameMode: "A19 Bionic chip, ultra gaming",
+        gyroscope: "Yes",
+        extra: "AI camera, satellite connect, USB-C"
+      }
+    };
+
+    const select = document.getElementById('iphoneSelect');
+    const display = document.getElementById('displayArea');
+    const btn17 = document.getElementById('showIphone17');
+
+    function renderPhone(model) {
+      const data = iphones[model];
+      if (!data) return display.innerHTML = "";
+
+      display.innerHTML = `
+        <img src="${data.image}" alt="${data.name}">
+        <div class="info">
+          <p><strong>Model:</strong> ${data.name}</p>
+          <p><strong>FPS:</strong> ${data.fps}</p>
+          <p><strong>O‘yin rejimi:</strong> ${data.gameMode}</p>
+          <p><strong>Gyroskop:</strong> ${data.gyroscope}</p>
+          <p><strong>Qo‘shimcha:</strong> ${data.extra}</p>
+        </div>
+      `;
+    }
+
+    select.addEventListener('change', () => {
+      renderPhone(select.value);
+    });
+
+    btn17.addEventListener('click', () => {
+      select.value = "";
+      renderPhone("iphone17");
+    });
+  </script>
+</body>
+</html>

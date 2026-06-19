@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone | UZB</title>
+  <link rel="shortcut icon" href="https://cdn3.iconfinder.com/data/icons/social-media-special/256/apple-512.png" type="image/x-icon">
+  <style>
+    :root {
+      --bg-color: #f0f2f5;
+      --accent-color: #0061ff;
+      --text-dark: #292929;
+      --text-light: #fff;
+      --card-bg: #ffffff;
+      --light-section: #e4ecf7;
+      --radius: 14px;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #f0f4ff 0%, #ffffff 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: var(--text-light);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: #dbe9ff;
+      margin: 0 20px;
+      text-decoration: none;
+      font-size: 17px;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 0;
+      background: linear-gradient(90deg, #e6f0ff, #e4e4fa);
+    }
+
+    .hero button {
+      background-color: var(--accent-color);
+      color: var(--text-light);
+      padding: 15px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .hero button:hover {
+      background-color: #004ecc;
+    }
+
+    .box1,
+    .box2 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 10%;
+      gap: 40px;
+      background-color: var(--bg-color);
+    }
+
+    .box1-text,
+    .box2-text {
+      flex: 1 1 350px;
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .box1-img,
+    .box2-img {
+      flex: 1 1 350px;
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box1-img img,
+    .box2-img img {
+      width: 100%;
+      border-radius: var(--radius);
+    }
+
+    .features {
+      padding: 80px 10%;
+      background-color: var(--light-section);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .feature-card h3 {
+      color: var(--accent-color);
+      margin-bottom: 10px;
+    }
+
+    .plans {
+      padding: 60px 10%;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .plan-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .plan {
+      background-color: var(--light-section);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      flex: 1 1 300px;
+    }
+
+    .plan h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .plan p {
+      font-size: 17px;
+      margin: 8px 0;
+    }
+
+    .register {
+      text-align: center;
+      background-color: #eaf1ff;
+      padding: 60px 10%;
+    }
+
+    .register input {
+      padding: 10px 20px;
+      border: 1px solid #ccc;
+      border-radius: var(--radius);
+      width: 250px;
+      max-width: 90%;
+      margin-right: 10px;
+    }
+.register button {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #202020;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .box1,
+      .box2,
+      .plan-list {
+        flex-direction: column;
+      }
+    }
+
+    .sinash {
+      background-color: #dbe9ff;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      padding: 100px;
+    }
+
+    .send {
+      background-color: #0061ff;
+      padding: 10px 30px;
+      border-radius: 15px;
+      border: none;
+      color: white;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    ul {
+      margin-top: 10px;
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>iPhone <img src="https://cdn-icons-png.flaticon.com/512/9918/9918694.png" width="28" alt="logo" /></h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Models</a>
+      <a href="#">Features</a>
+      <a href="#">Plans</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <button>Explore Models</button>
+  </section>
+
+  <section class="box1">
+    <div class="box1-text">
+      <h2>iPhone 16 Pro</h2>
+      <p>Yangi keramika dizayn, A18 Bionic chip, AI yordamida suratga olish, Dynamic Island 2.0 texnologiyasi va yanada kuchli batareya!</p>
+    </div>
+    <div class="box1-img">
+      <img src="https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-finish-lineup-240909_big.jpg.large.jpg" alt="iPhone 16 Pro" />
+    </div>
+  </section>
+
+  <section class="box2">
+    <div class="box2-img">
+      <img src="https://1clip.bacgiangtv.vn/upload/news/3_2025/chua_co_ten_06513014032025.png" />
+    </div>
+    <div class="box2-text">
+      <h2>iPhone 17 — Kelajakdagi texnologiya</h2>
+      <p>2026-yilning boshlarida taqdim etilishi kutilayotgan iPhone 17 quyidagilarni o‘z ichiga oladi:</p>
+      <ul>
+        <li>Full Display — ekran osti Face ID va kamera</li>
+        <li>A19 Neural Chip — kuchli AI va real vaqt tarjima</li>
+        <li>Solar Charging — quyoshdan quvvat olish</li>
+        <li>Titanium+ ultra yupqa dizayn</li>
+      </ul>
+    </div> 
+  </section>  
+
+  <section class="features">
+    <div class="feature-card">    
+      <h3>Dynamic Island 2.0</h3>
+      <p>Qulaylik va interaktivlikda yangi daraja</p>
+    </div>
+    <div class="feature-card">
+      <h3>AI Kameralar</h3>
+      <p>Yuzni avtomatik aniqlash, ob'ektni tahlil qilish</p>
+    </div>
+    <div class="feature-card">
+      <h3>A18 & A19 Chip</h3>
+      <p>Professional ish va o‘yinlar uchun maksimal tezlik</p>
+    </div>
+  </section>
+
+  <section class="plans">
+    <h2>Narxlar</h2>
+    <div class="plan-list">
+      <div class="plan">
+        <h3>iPhone 16</h3>
+        <p>$899</p>
+        <p>128GB / 8GB RAM</p>
+      </div>
+      <div class="plan">
+        <h3>iPhone 16 Pro</h3>
+        <p>$1099</p>
+        <p>256GB / 12GB RAM</p>
+      </div>
+      <div class="plan">
+        <h3>iPhone 16 Pro Max</h3>
+        <p>$1299</p>
+        <p>1TB / 12GB RAM</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sinash">
+    <h2>Yangi iPhone versiyalarini ishlatib ko‘rish uchun “Sinab ko‘rish” tugmasini bosing</h2>
+    <button class="send"><a href="./iphon.html">Sinab ko‘rish</a></button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 IPHONE <img src="https://cdn-icons-png.flaticon.com/512/9918/9918694.png" width="15" /> | iPhone yangiliklari O‘zbekistonda birinchi bo‘lib!</p>
+  </footer>
+</body>
+
+</html>
